@@ -37,40 +37,45 @@
   <button onclick="fetchData()">Refresh Data</button>
   <div id="data-table"></div>
 
-  <script>
-    function fetchData() {
-      fetch("https://sigmasdashboard.brianswissler.workers.dev/data")
-        .then(response => response.json())
-        .then(data => {
-          let table = document.getElementById("data-table");
-          table.innerHTML = "";
+<script>
+  function fetchData() {
+    fetch("https://sigmasdashboard.brianswissler.workers.dev/data")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        let table = document.getElementById("data-table");
+        table.innerHTML = "";
 
-          let headerRow = document.createElement("tr");
-          Object.keys(data[0]).forEach(key => {
-            let th = document.createElement("th");
-            th.textContent = key;
-            headerRow.appendChild(th);
-          });
-          table.appendChild(headerRow);
-
-          data.forEach(item => {
-            let row = document.createElement("tr");
-            Object.values(item).forEach(val => {
-              let td = document.createElement("td");
-              td.textContent = val;
-              row.appendChild(td);
-            });
-            table.appendChild(row);
-          });
-        })
-        .catch(error => {
-          console.error("Error fetching data:", error);
-          document.getElementById("data-table").innerHTML = "<p>Failed to load data.</p>";
+        let headerRow = document.createElement("tr");
+        Object.keys(data[0]).forEach(key => {
+          let th = document.createElement("th");
+          th.textContent = key;
+          headerRow.appendChild(th);
         });
-    }
+        table.appendChild(headerRow);
 
-    // Initial load
-    fetchData();
-  </script>
+        data.forEach(item => {
+          let row = document.createElement("tr");
+          Object.values(item).forEach(val => {
+            let td = document.createElement("td");
+            td.textContent = val;
+            row.appendChild(td);
+          });
+          table.appendChild(row);
+        });
+      })
+      .catch(error => {
+        console.error("Error fetching data:", error);
+        document.getElementById("data-table").innerHTML = `<p>Failed to load data: ${error.message}</p>`;
+      });
+  }
+
+  // Initial load
+  fetchData();
+</script>
 </body>
 </html>
